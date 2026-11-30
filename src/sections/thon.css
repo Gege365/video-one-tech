@@ -1,0 +1,779 @@
+/* Assistente Thon — seção + pílula fixa (modal WhatsApp na etapa 2) */
+.thon {
+  position: relative;
+  padding: clamp(72px, 12vh, 120px) var(--margem);
+  overflow: clip;
+}
+
+.thon__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: end;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.thon__rotulo {
+  margin: 0 0 12px;
+  font-stretch: var(--ui-largura);
+  font-weight: 450;
+  font-size: var(--t-pequeno);
+  color: var(--tinta-3);
+}
+
+.thon__titulo {
+  margin: 0;
+  font-stretch: var(--larga);
+  font-weight: 400;
+  font-size: clamp(28px, 4.2vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--tinta);
+}
+
+.thon__corpo {
+  margin: 18px 0 28px;
+  max-width: 42ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
+  color: var(--tinta-2);
+}
+
+.thon__cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #f4fff8;
+  font-stretch: var(--ui-largura);
+  font-weight: 550;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 0 0 0 color-mix(in srgb, #25d366 45%, transparent),
+    0 12px 28px color-mix(in srgb, #25d366 35%, transparent);
+  isolation: isolate;
+  overflow: hidden;
+  animation: thon-cta-pulse 2.4s var(--ease-out) infinite;
+  transition: transform 0.25s var(--ease-snap), box-shadow var(--t-micro) var(--ease-snap), filter var(--t-micro) var(--ease-snap);
+}
+.thon__cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, transparent 20%, color-mix(in srgb, #fff 28%, transparent) 48%, transparent 72%);
+  transform: translateX(-120%);
+  animation: thon-cta-shine 3.2s ease-in-out infinite;
+}
+:where(html:not(.is-scrolling)) .thon__cta:hover,
+.thon__cta.is-toque {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, #25d366 18%, transparent),
+    0 16px 34px color-mix(in srgb, #25d366 42%, transparent);
+}
+.thon__cta:active { transform: scale(0.97); }
+.thon__cta:focus-visible {
+  outline: 2px solid #25d366;
+  outline-offset: 4px;
+}
+
+@keyframes thon-cta-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, #25d366 40%, transparent), 0 12px 28px color-mix(in srgb, #25d366 35%, transparent); }
+  55% { box-shadow: 0 0 0 10px color-mix(in srgb, #25d366 0%, transparent), 0 12px 28px color-mix(in srgb, #25d366 35%, transparent); }
+}
+@keyframes thon-cta-shine {
+  0%, 35% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(120%); }
+}
+
+.thon__foto {
+  position: relative;
+  margin: 0;
+  justify-self: center;
+  width: min(100%, 420px);
+}
+/* Luz roxa só atrás — nunca por cima do PNG */
+.thon__luz {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  z-index: 0;
+  width: 82%;
+  height: 68%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, #8b5cf6 50%, transparent) 0%, color-mix(in srgb, #7c3aed 22%, transparent) 42%, transparent 74%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+.thon__persona {
+  position: relative;
+  z-index: 1;
+  display: block;
+  isolation: isolate;
+}
+.thon__persona img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 1;
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+/* ---------- pílula fixa (estilo WhatsApp) ---------- */
+.thon-pilula {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 6px 18px 6px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #fff;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 0 color-mix(in srgb, #25d366 45%, transparent),
+    0 12px 28px color-mix(in srgb, #128c7e 40%, transparent);
+  animation: thon-cta-pulse 2.4s var(--ease-out) infinite;
+  transition: transform 0.25s var(--ease-snap), box-shadow var(--t-micro) var(--ease-snap), filter var(--t-micro) var(--ease-snap);
+}
+.thon-pilula::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(120deg, transparent 20%, color-mix(in srgb, #fff 28%, transparent) 48%, transparent 72%);
+  transform: translateX(-120%);
+  animation: thon-cta-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+:where(html:not(.is-scrolling)) .thon-pilula:hover,
+.thon-pilula.is-toque {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.05);
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, #25d366 18%, transparent),
+    0 16px 34px color-mix(in srgb, #128c7e 50%, transparent);
+}
+
+.thon-pilula:focus-visible {
+  outline: 2px solid #25d366;
+  outline-offset: 4px;
+}
+
+.thon-pilula__avatar,
+.thon-pilula__txt {
+  position: relative;
+  z-index: 1;
+}
+
+.thon-pilula__avatar {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px color-mix(in srgb, #000 18%, transparent);
+}
+
+.thon-pilula__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  mix-blend-mode: normal;
+  filter: none;
+  opacity: 1;
+}
+
+.thon-pilula__avatar::after {
+  content: '';
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #25d366;
+  border: 2px solid #fff;
+  z-index: 2;
+}
+
+.thon-pilula__txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding-right: 4px;
+  text-align: left;
+}
+
+.thon-pilula__linha {
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, #fff 82%, transparent);
+}
+
+.thon-pilula__nome {
+  font-stretch: var(--ui-largura);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.1;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .thon__grade {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .thon__foto {
+    order: -1;
+    width: min(72%, 280px);
+    margin-inline: auto;
+  }
+  .thon__corpo { max-width: none; }
+  .thon__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .thon__cta {
+    align-self: center;
+    width: min(100%, 280px);
+  }
+}
+
+@media (max-width: 760px) {
+  .thon { padding: 64px var(--margem) 88px; }
+  .thon__titulo { font-size: clamp(26px, 7.2vw, 34px); }
+  .thon-pilula {
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- modal WhatsApp / iPhone ---------- */
+html.thon-chat-aberto,
+html.thon-chat-aberto body {
+  overflow: hidden;
+}
+html.thon-chat-aberto .thon-pilula {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.thon-chat {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s var(--ease-out), visibility 0.28s;
+}
+.thon-chat.is-aberto {
+  opacity: 1;
+  visibility: visible;
+}
+.thon-chat[hidden] { display: none !important; }
+
+.thon-chat__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, #070605 58%, transparent);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+}
+
+.thon-chat__iphone {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 360px);
+  height: min(84vh, 740px);
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.34s var(--ease-out);
+}
+.thon-chat.is-aberto .thon-chat__iphone { transform: none; }
+
+.thon-chat__x {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #e11d2e;
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px color-mix(in srgb, #e11d2e 45%, transparent);
+}
+:where(html:not(.is-scrolling)) .thon-chat__x:hover {
+  filter: brightness(1.08);
+  transform: scale(1.04);
+}
+
+.thon-chat__fone {
+  position: relative;
+  height: 100%;
+  border-radius: 44px;
+  padding: 12px 11px 14px;
+  background: linear-gradient(160deg, #2c2c2e 0%, #0c0c0d 45%, #1a1a1c 100%);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, #fff 18%, transparent),
+    inset 0 0 0 3px #000,
+    0 30px 70px color-mix(in srgb, #000 55%, transparent);
+}
+.thon-chat__ilha {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  z-index: 3;
+  width: 96px;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #050505;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 8%, transparent);
+}
+.thon-chat__home {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  width: 108px;
+  height: 4px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: color-mix(in srgb, #fff 35%, transparent);
+}
+
+.thon-chat__tela {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 34px;
+  background: #efeae2;
+}
+
+.thon-chat__topo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 38px 12px 12px 6px;
+  background: #075e54;
+  color: #fff;
+}
+.thon-chat__voltar {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.thon-chat__voltar svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+.thon-chat__topo-foto {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+}
+.thon-chat__topo-info { min-width: 0; }
+.thon-chat__topo-nome {
+  margin: 0;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.15;
+}
+.thon-chat__topo-status {
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.thon-chat__msgs {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 14px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background:
+    linear-gradient(color-mix(in srgb, #d9d2c5 35%, transparent), color-mix(in srgb, #d9d2c5 35%, transparent)),
+    #efeae2;
+}
+
+.thon-chat__bolha {
+  max-width: 82%;
+  padding: 8px 10px 9px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-shadow: 0 1px 0 color-mix(in srgb, #000 8%, transparent);
+}
+.thon-chat__bolha--thon {
+  align-self: flex-start;
+  background: #fff;
+  color: #111;
+  border-top-left-radius: 0;
+}
+.thon-chat__bolha--eu {
+  align-self: flex-end;
+  background: #d9fdd3;
+  color: #111;
+  border-top-right-radius: 0;
+}
+.thon-chat__bolha--typing {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 52px;
+  padding: 12px 14px;
+}
+.thon-chat__bolha--typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9aa0a6;
+  animation: thon-typing 1.1s ease-in-out infinite;
+}
+.thon-chat__bolha--typing span:nth-child(2) { animation-delay: 0.15s; }
+.thon-chat__bolha--typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes thon-typing {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-3px); opacity: 1; }
+}
+
+.thon-chat__opcoes {
+  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(34%, 220px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, #efeae2 92%, #fff);
+  border-top: 1px solid color-mix(in srgb, #000 6%, transparent);
+}
+.thon-chat__opcoes[hidden] { display: none !important; }
+.thon-chat__chip {
+  flex: none;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 14px;
+  border: 1px solid #25d366;
+  border-radius: 999px;
+  background: #fff;
+  color: #075e54;
+  font-size: 13px;
+  font-weight: 550;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+:where(html:not(.is-scrolling)) .thon-chat__chip:hover {
+  background: #eafff2;
+  transform: translateY(-1px);
+}
+
+.thon-chat__composer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: #f0f2f5;
+}
+.thon-chat__composer[hidden] { display: none !important; }
+.thon-chat__input {
+  flex: 1;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  outline: none;
+}
+.thon-chat__enviar {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.thon-chat__enviar svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.thon-chat__fim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 20px 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 22%, color-mix(in srgb, #7c3aed 26%, transparent), transparent 46%),
+    radial-gradient(circle at 80% 88%, color-mix(in srgb, #25d366 14%, transparent), transparent 40%),
+    #0f0e0c;
+  color: #f3efe7;
+  overflow: hidden;
+}
+.thon-chat__fim[hidden] { display: none !important; }
+.thon-chat__fim-logo {
+  width: auto;
+  height: 40px;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: thon-fim-in 0.7s var(--ease-out) 0.08s forwards;
+}
+.thon-chat__fim-luz {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 64%;
+  height: 36%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, #8b5cf6 48%, transparent), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+  opacity: 0;
+  animation: thon-fim-glow 1.1s var(--ease-out) 0.15s forwards, thon-fim-luz-pulse 3.2s ease-in-out 1.2s infinite;
+}
+.thon-chat__fim-foto {
+  position: relative;
+  z-index: 1;
+  width: min(48%, 168px);
+  height: auto;
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  animation: thon-fim-in 0.85s var(--ease-out) 0.22s forwards, thon-fim-flutua 4.2s ease-in-out 1.1s infinite;
+}
+.thon-chat__fim-selo {
+  position: relative;
+  z-index: 1;
+  margin: 2px 0 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, #25d366 45%, transparent);
+  background: color-mix(in srgb, #25d366 14%, transparent);
+  color: #7dffa8;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: thon-fim-in 0.7s var(--ease-out) 0.34s forwards;
+}
+.thon-chat__fim-texto {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 28ch;
+  font-size: 14px;
+  line-height: 1.45;
+  color: color-mix(in srgb, #fff 88%, transparent);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: thon-fim-in 0.75s var(--ease-out) 0.42s forwards;
+}
+.thon-chat__fim-dica {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 26ch;
+  font-size: 12px;
+  line-height: 1.35;
+  color: color-mix(in srgb, #fff 55%, transparent);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: thon-fim-in 0.7s var(--ease-out) 0.5s forwards;
+}
+.thon-chat__fim-botao {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  min-width: min(100%, 240px);
+  margin-top: 6px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: #fff;
+  font-weight: 650;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 0 0 0 color-mix(in srgb, #25d366 45%, transparent),
+    0 14px 30px color-mix(in srgb, #25d366 38%, transparent);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  animation:
+    thon-fim-in 0.75s var(--ease-out) 0.58s forwards,
+    thon-fim-botao-pulse 1.8s ease-in-out 1.4s infinite;
+  transition: transform 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), filter 0.2s;
+}
+.thon-chat__fim-botao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, color-mix(in srgb, #fff 38%, transparent) 48%, transparent 72%);
+  transform: translateX(-120%);
+  animation: thon-fim-shine 2.4s ease-in-out 1.6s infinite;
+  pointer-events: none;
+}
+.thon-chat__fim-botao:hover,
+.thon-chat__fim-botao:focus-visible {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, #25d366 22%, transparent),
+    0 16px 34px color-mix(in srgb, #25d366 48%, transparent);
+  outline: none;
+}
+.thon-chat__fim-botao:active {
+  transform: translateY(0) scale(0.98);
+}
+.thon-chat__fim-botao-ico {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+@keyframes thon-fim-in {
+  to { opacity: 1; transform: none; }
+}
+@keyframes thon-fim-glow {
+  to { opacity: 1; }
+}
+@keyframes thon-fim-luz-pulse {
+  0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); }
+}
+@keyframes thon-fim-flutua {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes thon-fim-botao-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 color-mix(in srgb, #25d366 42%, transparent),
+      0 14px 30px color-mix(in srgb, #25d366 38%, transparent);
+  }
+  55% {
+    box-shadow:
+      0 0 0 12px color-mix(in srgb, #25d366 0%, transparent),
+      0 14px 30px color-mix(in srgb, #25d366 38%, transparent);
+  }
+}
+@keyframes thon-fim-shine {
+  0%, 35% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(120%); }
+}
+
+@media (max-width: 760px) {
+  .thon-chat {
+    padding: max(18px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+  }
+  .thon-chat__iphone {
+    width: min(100%, 340px);
+    height: min(78vh, 680px);
+  }
+  .thon-chat__x {
+    top: -4px;
+    right: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thon-pilula,
+  .thon__cta { transition: none; animation: none; }
+  .thon__cta::before,
+  .thon-pilula::before { animation: none; }
+  .thon-chat,
+  .thon-chat__iphone { transition: none; }
+  .thon-chat__bolha--typing span { animation: none; }
+  .thon-chat__fim-logo,
+  .thon-chat__fim-luz,
+  .thon-chat__fim-foto,
+  .thon-chat__fim-selo,
+  .thon-chat__fim-texto,
+  .thon-chat__fim-dica,
+  .thon-chat__fim-botao {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+  .thon-chat__fim-botao::before { animation: none; }
+}

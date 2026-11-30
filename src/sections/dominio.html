@@ -1,4 +1,4 @@
-<!-- 3. MODELOS DE GESTÃO (no lugar da busca de domínio; a bolinha do globo pousa no ponto do destaque) -->
+<!-- 3. PLATAFORMAS DE GESTÃO — galeria com modal + carrossel de telas -->
 <section class="modelos" id="modelos" data-secao="dominio">
   <div class="modelos__topo" data-revela>
     <h2 class="titulo">
@@ -16,63 +16,52 @@
     </div>
   </div>
 
-  <ul class="modelos__cards">
-    <li class="card-modelo">
-      <figure class="card-modelo__foto">
-        <img src="/img/modelo-clinicas.jpg?v=2" alt="Médica sorrindo em clínica sofisticada, com notebook mostrando o app de gestão de fundo branco" width="960" height="720" loading="lazy" decoding="async">
-      </figure>
-      <div class="card-modelo__corpo">
-        <h3 class="card-modelo__titulo">Gestão para Clínicas</h3>
-        <p class="card-modelo__nicho">Estéticas, médicas e odontológicas</p>
-        <ul class="card-modelo__lista">
-          <li>CRM</li>
-          <li>Fluxo de Caixa e Faturamento</li>
-          <li>Agenda integrada</li>
-          <li>Assinatura Eletrônica para os Pacientes</li>
-          <li>Controle de Estoque</li>
-          <li>Perfil do Admin + Perfil da Equipe</li>
-          <li>Muito Mais.</li>
-        </ul>
-        <button class="botao-verde" type="button"><span class="rola" data-texto="Ver Modelo">Ver Modelo</span></button>
-      </div>
-    </li>
-    <li class="card-modelo">
-      <figure class="card-modelo__foto">
-        <img src="/img/modelo-advocacia.jpg?v=2" alt="Advogado sorrindo em escritório com vista para a cidade, notebook com plataforma de gestão jurídica" width="960" height="720" loading="lazy" decoding="async">
-      </figure>
-      <div class="card-modelo__corpo">
-        <h3 class="card-modelo__titulo">Gestão para Advocacia</h3>
-        <p class="card-modelo__nicho">Escritórios e departamentos jurídicos</p>
-        <ul class="card-modelo__lista">
-          <li>Faturamento e Fluxo de Caixa</li>
-          <li>Agenda integrada</li>
-          <li>Próximas audiências</li>
-          <li>Resumo de Processos</li>
-          <li>Cálculo de Processos</li>
-          <li>CRM</li>
-          <li>Muito mais.</li>
-        </ul>
-        <button class="botao-verde" type="button"><span class="rola" data-texto="Ver Modelo">Ver Modelo</span></button>
-      </div>
-    </li>
-    <li class="card-modelo">
-      <figure class="card-modelo__foto">
-        <img src="/img/modelo-comercio.jpg?v=2" alt="Caixa sorrindo com avental em loja, notebook mostrando controle de estoque" width="960" height="720" loading="lazy" decoding="async">
-      </figure>
-      <div class="card-modelo__corpo">
-        <h3 class="card-modelo__titulo">Gestão para Comércio</h3>
-        <p class="card-modelo__nicho">Lojas, varejo e operações de venda</p>
-        <ul class="card-modelo__lista">
-          <li>Fluxo de Caixa</li>
-          <li>Fornecedores</li>
-          <li>Faturamento mês a mês</li>
-          <li>Controle de Estoque</li>
-          <li>Gestão para quem tem funcionários</li>
-          <li>Gestão adaptada para outros negócios</li>
-          <li>Muito mais.</li>
-        </ul>
-        <button class="botao-verde" type="button"><span class="rola" data-texto="Ver Modelo">Ver Modelo</span></button>
-      </div>
-    </li>
-  </ul>
+  <ul class="modelos__grade" data-gestao-grade aria-label="Modelos de gestão"></ul>
 </section>
+
+<div class="gestao-modal" data-gestao-modal hidden>
+  <div class="gestao-modal__backdrop" data-gestao-backdrop></div>
+  <div class="gestao-modal__painel" data-gestao-painel data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="gestao-modal-nome">
+    <button class="gestao-modal__fechar" type="button" data-gestao-fechar aria-label="Fechar">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+    </button>
+    <div class="gestao-modal__grid">
+      <div class="gestao-modal__preview">
+        <div class="gestao-carrossel" data-gestao-carrossel>
+          <button class="gestao-carrossel__seta gestao-carrossel__seta--prev" type="button" data-gestao-prev aria-label="Foto anterior">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+          </button>
+          <div class="gestao-carrossel__viewport" data-gestao-viewport>
+            <div class="gestao-carrossel__trilha" data-gestao-trilha></div>
+          </div>
+          <button class="gestao-carrossel__seta gestao-carrossel__seta--next" type="button" data-gestao-next aria-label="Próxima foto">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+          </button>
+          <div class="gestao-carrossel__rodape">
+            <div class="gestao-carrossel__dots" data-gestao-dots></div>
+            <p class="gestao-carrossel__rotulo">Computador e Celular</p>
+          </div>
+        </div>
+      </div>
+      <div class="gestao-modal__info">
+        <p class="gestao-modal__tipo" data-gestao-tipo></p>
+        <h3 class="gestao-modal__nome" id="gestao-modal-nome" data-gestao-nome></h3>
+        <p class="gestao-modal__texto" data-gestao-resumo></p>
+        <p class="gestao-modal__bloco-rotulo">O que contém</p>
+        <ul class="gestao-modal__lista" data-gestao-contem></ul>
+        <p class="gestao-modal__bloco-rotulo">Como funciona</p>
+        <ul class="gestao-modal__beneficios">
+          <li><span class="gestao-modal__check" aria-hidden="true"></span> Sem mensalidades — pagamento único</li>
+          <li><span class="gestao-modal__check" aria-hidden="true"></span> Consultoria de 2 meses iniciais para ajustar à sua prática</li>
+          <li><span class="gestao-modal__check" aria-hidden="true"></span> Domínio, repositórios e banco de dados no nome do cliente</li>
+          <li><span class="gestao-modal__check" aria-hidden="true"></span> Sistema seguro com certificação SSL e banco protegido</li>
+        </ul>
+        <p class="gestao-modal__bloco-rotulo">Ideal para</p>
+        <ul class="gestao-modal__ideal" data-gestao-ideal></ul>
+        <div class="gestao-modal__acoes">
+          <a class="botao-verde gestao-modal__comprar" data-gestao-comprar href="#" target="_blank" rel="noopener noreferrer"><span class="rola" data-texto="Quero este Modelo">Quero este Modelo</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

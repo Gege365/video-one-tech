@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "clinicas",
+    "nome": "Gestão para Clínicas",
+    "tipo": "Aplicativo Video One · clínicas",
+    "capa": "/img/gestao/clinicas.jpg",
+    "ideal": ["Clínicas estéticas", "Médicas", "Odontológicas", "Fisioterapias", "Bem-estar"],
+    "resumo": "Agenda, pacientes, procedimentos e financeiro em um só lugar — no computador e no celular.",
+    "slides": [
+      { "src": "/img/gestao/clinicas-1.jpg", "rotulo": "Computador" },
+      { "src": "/img/gestao/clinicas-2.jpg", "rotulo": "Celular" }
+    ],
+    "contem": [
+      "Agenda inteligente e CRM de pacientes",
+      "Procedimentos, conversão e ticket médio",
+      "Financeiro e fluxo de caixa",
+      "Relatórios e perfis Admin + Equipe"
+    ]
+  },
+  {
+    "slug": "advocacia",
+    "nome": "Gestão para Advocacia",
+    "tipo": "Aplicativo Video One · jurídico",
+    "capa": "/img/gestao/advocacia.jpg",
+    "ideal": ["Escritórios", "Departamentos jurídicos", "Advogados autônomos", "Equipes"],
+    "resumo": "Processos, prazos, audiências e financeiro sob controle — visão clara do escritório.",
+    "slides": [
+      { "src": "/img/gestao/advocacia-1.jpg", "rotulo": "Computador" },
+      { "src": "/img/gestao/advocacia-2.jpg", "rotulo": "Celular" }
+    ],
+    "contem": [
+      "Processos e prazos a vencer",
+      "Agenda de audiências",
+      "CRM de clientes e execuções",
+      "Faturamento e relatórios"
+    ]
+  },
+  {
+    "slug": "personalizado",
+    "nome": "Projeto Personalizado",
+    "tipo": "Aplicativo Video One · sob medida",
+    "capa": "/img/gestao/personalizado.jpg",
+    "ideal": ["Empresas", "Serviços", "Operações", "Qualquer nicho"],
+    "resumo": "Montamos os menus e o fluxo conforme o seu negócio — do jeito que faz sentido para a sua operação.",
+    "slides": [
+      { "src": "/img/gestao/personalizado-1.jpg", "rotulo": "Computador" },
+      { "src": "/img/gestao/personalizado-2.jpg", "rotulo": "Celular" }
+    ],
+    "contem": [
+      "Menus sob medida para o seu dia a dia",
+      "CRM, operação, estoque ou o que você precisar",
+      "Financeiro e relatórios no seu ritmo",
+      "Exemplo visual: operação de serviços (energia solar)"
+    ]
+  }
+]

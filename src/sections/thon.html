@@ -1,0 +1,79 @@
+<!-- Assistente virtual Thon — conversa guiada (modal WhatsApp na etapa 2) -->
+<section class="thon" id="thon" data-secao="thon">
+  <div class="thon__grade">
+    <div class="thon__texto" data-revela>
+      <p class="thon__rotulo">Assistente Virtual Video One</p>
+      <h2 class="thon__titulo">
+        <span class="linha"><span>E aí, meu nome é Thon.</span></span>
+        <span class="linha"><span>Eu vou te ajudar no que você precisar!😉</span></span>
+      </h2>
+      <p class="thon__corpo">Conversa rápida, sem enrolação. Eu entendo o que você busca — site, plataforma de gestão ou projeto sob medida — e a equipe Video One já te atende sabendo exatamente o que você precisa.</p>
+      <button class="thon__cta" type="button" data-thon-abrir>
+        <span class="rola" data-texto="Falar com o Thon">Falar com o Thon</span>
+      </button>
+    </div>
+    <figure class="thon__foto">
+      <span class="thon__luz" aria-hidden="true"></span>
+      <span class="thon__persona">
+        <img src="/img/thon.png?v=3" alt="Thon, assistente virtual da Video One" width="900" height="1200" loading="lazy" decoding="async">
+      </span>
+    </figure>
+  </div>
+</section>
+
+<button class="thon-pilula" type="button" data-thon-abrir aria-label="Falar com o Thon — atendimento 24 horas">
+  <span class="thon-pilula__avatar" aria-hidden="true">
+    <img src="/img/thon-avatar.jpg" alt="" width="80" height="80" decoding="async">
+  </span>
+  <span class="thon-pilula__txt">
+    <span class="thon-pilula__linha">Atendimento 24hs</span>
+    <span class="thon-pilula__nome">Thon</span>
+  </span>
+</button>
+
+<div class="thon-chat" data-thon-chat hidden>
+  <div class="thon-chat__backdrop" data-thon-fechar></div>
+  <div class="thon-chat__iphone" role="dialog" aria-modal="true" aria-labelledby="thon-chat-titulo" data-lenis-prevent>
+    <button class="thon-chat__x" type="button" data-thon-fechar aria-label="Fechar">×</button>
+    <div class="thon-chat__fone">
+      <span class="thon-chat__ilha" aria-hidden="true"></span>
+      <div class="thon-chat__tela" data-thon-tela>
+        <header class="thon-chat__topo">
+          <button class="thon-chat__voltar" type="button" data-thon-fechar aria-label="Fechar conversa">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+          </button>
+          <img class="thon-chat__topo-foto" src="/img/thon-avatar.jpg" alt="" width="40" height="40">
+          <div class="thon-chat__topo-info">
+            <p class="thon-chat__topo-nome" id="thon-chat-titulo">Thon</p>
+            <p class="thon-chat__topo-status" data-thon-status>online</p>
+          </div>
+        </header>
+
+        <div class="thon-chat__msgs" data-thon-msgs aria-live="polite"></div>
+
+        <div class="thon-chat__opcoes" data-thon-opcoes hidden></div>
+
+        <form class="thon-chat__composer" data-thon-composer hidden>
+          <input class="thon-chat__input" data-thon-input type="text" autocomplete="name" enterkeyhint="send" placeholder="Digite aqui...">
+          <button class="thon-chat__enviar" type="submit" aria-label="Enviar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.6 21 12 3.4 3.4 3 10.3 14 12 3 13.7z"/></svg>
+          </button>
+        </form>
+
+        <div class="thon-chat__fim" data-thon-fim hidden>
+          <img class="thon-chat__fim-logo" src="/img/logo-video-one.png" alt="Video One" width="120" height="80">
+          <div class="thon-chat__fim-luz" aria-hidden="true"></div>
+          <img class="thon-chat__fim-foto" src="/img/thon.png?v=3" alt="Thon" width="220" height="220">
+          <p class="thon-chat__fim-selo">Tudo certo</p>
+          <p class="thon-chat__fim-texto" data-thon-fim-texto></p>
+          <p class="thon-chat__fim-dica">Toque abaixo para falar com o Time Video One no WhatsApp</p>
+          <a class="thon-chat__fim-botao" data-thon-finalizar href="#" target="_blank" rel="noopener noreferrer">
+            <svg class="thon-chat__fim-botao-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.15 6.29 2.15 11.57c0 1.96.54 3.79 1.48 5.37L2 22l5.25-1.56a10.2 10.2 0 0 0 4.79 1.16h.01c5.46 0 9.89-4.29 9.89-9.57C21.94 6.29 17.5 2 12.04 2zm5.75 13.55c-.24.67-1.4 1.23-1.93 1.31-.49.07-1.12.1-1.81-.11-.42-.13-.95-.31-1.64-.61-2.88-1.24-4.76-4.14-4.9-4.33-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35h.55c.17 0 .41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.29.37-.41.5-.14.14-.28.29-.12.56.16.28.7 1.15 1.5 1.86 1.03.91 1.9 1.19 2.17 1.33.27.14.43.12.59-.07.16-.19.67-.78.85-1.05.18-.28.36-.23.61-.14.24.09 1.55.73 1.82.86.27.14.45.2.52.31.07.11.07.64-.17 1.31z"/></svg>
+            <span>Finalizar</span>
+          </a>
+        </div>
+      </div>
+      <span class="thon-chat__home" aria-hidden="true"></span>
+    </div>
+  </div>
+</div>

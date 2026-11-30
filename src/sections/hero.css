@@ -37,6 +37,10 @@
   line-height: 1.14;
   letter-spacing: -0.012em;
 }
+.hero__destaque {
+  color: #3ddc84;
+  font-weight: 500;
+}
 .hero__preco {
   position: absolute;
   right: var(--margem);

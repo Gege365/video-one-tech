@@ -2,7 +2,7 @@
 // de CSS termina sozinha no estado final, mesmo com a rolagem rápida. Nada é scrubado.
 
 export function prepararLinhas(raiz = document) {
-  raiz.querySelectorAll('.titulo, .hero__lead, .hero__preco').forEach(el => {
+  raiz.querySelectorAll('.titulo, .hero__lead, .hero__preco, .thon__titulo').forEach(el => {
     el.querySelectorAll('.linha').forEach((linha, i) => linha.style.setProperty('--i', i));
   });
 }

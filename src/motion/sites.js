@@ -141,6 +141,7 @@ function cardHtml(m) {
         <span class="card-site__titulo">${m.nome}</span>
         <span class="card-site__tag">${m.tipo}</span>
       </span>
+      <span class="botao-vidro" aria-hidden="true">Ver Modelo</span>
     </button>
   </li>`;
 }

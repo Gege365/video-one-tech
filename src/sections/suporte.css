@@ -94,7 +94,8 @@
 @keyframes segundos { 50% { opacity: 0.25; } }
 .suporte__texto { grid-column: 1 / span 5; margin-top: clamp(40px, 8vh, 96px); }
 .suporte__texto .corpo { margin-top: 20px; max-width: 42ch; }
-.suporte__texto .botao { margin-top: 30px; }
+.suporte__texto .botao,
+.suporte__texto .thon__cta { margin-top: 30px; }
 
 @media (max-width: 760px) {
   .suporte { display: block; min-height: 0; }

@@ -19,7 +19,7 @@
 @media (max-width: 760px) {
   .regioes {
     height: auto;
-    padding: 74vh var(--margem) 26vh;
+    padding: 74vh var(--margem) 4vh;
   }
   .regioes__bloco {
     position: relative;

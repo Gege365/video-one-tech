@@ -515,7 +515,7 @@ html.sites-modal-aberto body {
   }
   .sites-modal__fechar {
     position: fixed;
-    top: 10px;
+    top: max(10px, env(safe-area-inset-top));
     right: 10px;
   }
 }

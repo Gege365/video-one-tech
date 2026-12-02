@@ -182,22 +182,25 @@
 }
 .botao-verde:active { transform: scale(0.97); }
 
-/* ---------- modal ---------- */
+/* ---------- modal (ficha técnica: sóbrio, sem brilho) ---------- */
 html.gestao-modal-aberto,
 html.gestao-modal-aberto body {
   overflow: hidden;
 }
 
 .gestao-modal {
+  --g-roxo: #6b3fd9;
+  --g-roxo-borda: #8a63ee;
+  --g-verde: #2f9e6b;
   position: fixed;
   inset: 0;
   z-index: 80;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: clamp(12px, 2.4vw, 28px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.28s var(--ease-out), visibility 0.28s;
+  transition: opacity 0.25s var(--ease-out), visibility 0.25s;
 }
 .gestao-modal.is-aberto {
   opacity: 1;
@@ -208,80 +211,118 @@ html.gestao-modal-aberto body {
 .gestao-modal__backdrop {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, #070605 78%, transparent);
+  background: color-mix(in srgb, #060504 82%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
+
 .gestao-modal__painel {
   position: relative;
   z-index: 1;
-  width: min(720px, 100%);
-  max-height: min(92vh, 900px);
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
-  touch-action: pan-y;
-  border-radius: 18px;
-  background: #ffffff;
-  border: 1px solid color-mix(in srgb, #000 8%, transparent);
-  color: #1a1814;
-  box-shadow: 0 24px 60px color-mix(in srgb, #000 28%, transparent);
-  transform: translateY(18px);
+  display: flex;
+  flex-direction: column;
+  width: min(1040px, 100%);
+  max-height: min(90vh, 780px);
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid var(--fio-forte);
+  background: #141211;
+  color: var(--tinta);
+  box-shadow: 0 32px 80px color-mix(in srgb, #000 62%, transparent);
+  transform: translateY(12px);
   transition: transform 0.32s var(--ease-out);
 }
 .gestao-modal.is-aberto .gestao-modal__painel { transform: none; }
 
+/* barra do topo: título da área + fechar (fixa, nunca rola junto) */
+.gestao-modal__barra {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px;
+  padding: 0 10px 0 24px;
+  border-bottom: 1px solid var(--fio);
+  background: #100f0e;
+}
+.gestao-modal__barra-rotulo {
+  font-stretch: var(--ui-largura);
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
 .gestao-modal__fechar {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 3;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: color-mix(in srgb, #000 8%, transparent);
-  color: #1a1814;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--tinta-2);
   cursor: pointer;
+  transition: background-color 0.2s var(--ease-snap), color 0.2s var(--ease-snap), border-color 0.2s var(--ease-snap);
 }
 .gestao-modal__fechar svg {
   width: 16px;
   height: 16px;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 1.7;
+  stroke-linecap: round;
   fill: none;
 }
-:where(html:not(.is-scrolling)) .gestao-modal__fechar:hover {
-  background: color-mix(in srgb, #000 14%, transparent);
+:where(html:not(.is-scrolling)) .gestao-modal__fechar:hover,
+.gestao-modal__fechar:focus-visible {
+  background: color-mix(in srgb, var(--tinta) 8%, transparent);
+  border-color: var(--fio);
+  color: var(--tinta);
+  outline: none;
+}
+
+.gestao-modal__rolagem {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--tinta) 28%, transparent) transparent;
 }
 
 .gestao-modal__grid {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  min-height: 100%;
 }
 
 .gestao-modal__preview {
-  position: relative;
-  flex: none;
-  background: #f4f2ef;
-  border-bottom: 1px solid color-mix(in srgb, #000 8%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 28px 28px 24px;
+  border-right: 1px solid var(--fio);
+  background: #0e0d0c;
 }
 
 .gestao-carrossel {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  grid-template-rows: 1fr auto;
-  align-items: center;
-  gap: 0 4px;
-  padding: 18px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
 }
 .gestao-carrossel__viewport {
-  grid-column: 2;
-  grid-row: 1;
   overflow: hidden;
   touch-action: pan-y pinch-zoom;
   cursor: grab;
-  border-radius: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--fio-forte);
+  background: #0a0908;
+  box-shadow: 0 18px 40px -16px color-mix(in srgb, #000 70%, transparent);
 }
 .gestao-carrossel__viewport:active { cursor: grabbing; }
 .gestao-carrossel__trilha {
@@ -294,38 +335,39 @@ html.gestao-modal-aberto body {
   min-width: 0;
   display: grid;
   place-items: center;
-  padding: 0 2px;
 }
 .gestao-carrossel__foto {
   display: block;
   width: 100%;
-  max-width: 640px;
-  max-height: min(42vh, 360px);
+  max-height: min(52vh, 430px);
   height: auto;
   object-fit: contain;
   object-position: center;
-  border-radius: 10px;
-  background: transparent;
+}
+
+/* barra de comando do carrossel: setas nas pontas, legenda e marcadores no meio */
+.gestao-carrossel__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
 }
 .gestao-carrossel__seta {
-  grid-row: 1;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
+  flex: none;
   display: grid;
   place-items: center;
-  border: 0;
-  border-radius: 50%;
-  background: color-mix(in srgb, #fff 82%, transparent);
-  color: #1a1814;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--fio-forte);
+  background: transparent;
+  color: var(--tinta-2);
   cursor: pointer;
-  box-shadow: 0 4px 14px color-mix(in srgb, #000 14%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  transition: background-color 0.2s var(--ease-snap), color 0.2s var(--ease-snap);
 }
 .gestao-carrossel__seta[hidden] { display: none !important; }
-.gestao-carrossel__seta--prev { grid-column: 1; }
-.gestao-carrossel__seta--next { grid-column: 3; }
 .gestao-carrossel__seta svg {
   width: 16px;
   height: 16px;
@@ -333,124 +375,151 @@ html.gestao-modal-aberto body {
   stroke-width: 1.8;
   fill: none;
 }
-:where(html:not(.is-scrolling)) .gestao-carrossel__seta:hover {
-  background: #fff;
+:where(html:not(.is-scrolling)) .gestao-carrossel__seta:hover,
+.gestao-carrossel__seta:focus-visible {
+  background: color-mix(in srgb, var(--tinta) 9%, transparent);
+  color: var(--tinta);
+  outline: none;
 }
 .gestao-carrossel__rodape {
-  grid-column: 1 / -1;
-  grid-row: 2;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  margin-top: 10px;
+  gap: 9px;
 }
 .gestao-carrossel__dots {
   display: flex;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
 }
 .gestao-carrossel__dots button {
-  width: 7px;
-  height: 7px;
+  width: 22px;
+  height: 3px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  background: color-mix(in srgb, #000 18%, transparent);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--tinta) 22%, transparent);
   cursor: pointer;
+  transition: background-color 0.25s var(--ease-out);
 }
-.gestao-carrossel__dots button.is-ativo {
-  background: #2f9e6b;
-  transform: scale(1.2);
-}
+.gestao-carrossel__dots button.is-ativo { background: var(--acento); }
 .gestao-carrossel__rotulo {
   margin: 0;
   text-align: center;
   font-size: 11px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: color-mix(in srgb, #1a1814 55%, transparent);
+  color: var(--tinta-3);
 }
 
 .gestao-modal__info {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  min-height: 0;
-  padding: 22px 26px 28px;
+  min-width: 0;
+  padding: 30px 32px 30px;
 }
 .gestao-modal__tipo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
+  font-stretch: var(--ui-largura);
+  font-weight: 500;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: color-mix(in srgb, #1a1814 48%, transparent);
+  color: var(--tinta-3);
+}
+.gestao-modal__tipo::before {
+  content: '';
+  flex: none;
+  width: 18px;
+  height: 2px;
+  background: var(--acento);
 }
 .gestao-modal__nome {
-  margin: 0;
+  margin: 12px 0 0;
   font-stretch: var(--larga);
   font-weight: 450;
-  font-size: clamp(24px, 2.4vw, 32px);
-  line-height: 1.1;
+  font-size: clamp(26px, 2.5vw, 32px);
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  color: #1a1814;
+  color: var(--tinta);
 }
 .gestao-modal__texto {
-  margin: 4px 0 6px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: color-mix(in srgb, #1a1814 68%, transparent);
+  margin: 12px 0 0;
+  max-width: 46ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--tinta-2);
 }
 .gestao-modal__bloco-rotulo {
-  margin: 10px 0 0;
+  margin: 22px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--fio);
+  font-stretch: var(--ui-largura);
+  font-weight: 500;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: color-mix(in srgb, #1a1814 45%, transparent);
+  color: var(--tinta-3);
 }
 .gestao-modal__lista,
 .gestao-modal__beneficios {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: 9px;
 }
 .gestao-modal__lista li,
 .gestao-modal__beneficios li {
   position: relative;
-  padding-left: 0.95em;
-  font-size: 13px;
-  line-height: 1.35;
-  color: color-mix(in srgb, #1a1814 78%, transparent);
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--tinta) 86%, transparent);
 }
 .gestao-modal__lista li::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0.45em;
+  left: 2px;
+  top: 0.55em;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
   background: var(--acento);
 }
 .gestao-modal__beneficios li {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   padding-left: 0;
   align-items: flex-start;
 }
 .gestao-modal__check {
+  position: relative;
   flex: none;
-  width: 7px;
+  width: 15px;
+  height: 15px;
+  margin-top: 0.12em;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--g-verde) 70%, transparent);
+  background: color-mix(in srgb, var(--g-verde) 18%, transparent);
+}
+.gestao-modal__check::after {
+  content: '';
+  position: absolute;
+  left: 4.5px;
+  top: 1.5px;
+  width: 4px;
   height: 7px;
-  margin-top: 0.4em;
-  border-radius: 50%;
-  background: #2f9e6b;
+  border: solid #7ad3a8;
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
 }
 .gestao-modal__ideal {
   list-style: none;
-  margin: 8px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -458,54 +527,72 @@ html.gestao-modal-aberto body {
 }
 .gestao-modal__ideal li {
   padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, #000 14%, transparent);
+  border-radius: 4px;
+  border: 1px solid var(--fio);
   font-size: 12px;
-  color: color-mix(in srgb, #1a1814 72%, transparent);
+  color: var(--tinta-2);
 }
+
 .gestao-modal__acoes {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 8px;
-  margin-top: 14px;
-  padding-top: 4px;
+  gap: 10px;
+  /* barra de ação fixa no rodapé da coluna: os botões ficam sempre à vista */
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 24px -32px -30px;
+  padding: 18px 32px 30px;
+  border-top: 1px solid var(--fio);
+  background: #141211;
 }
+
+/* Ver Modelo na Prática: roxo sólido, sem brilho */
 .gestao-modal__pratica {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 46px;
-  padding: 0 16px;
-  border-radius: var(--raio);
-  border: 1px solid color-mix(in srgb, #1a1814 28%, transparent);
-  background: #fff;
-  color: #1a1814;
+  min-height: 50px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid var(--g-roxo-borda);
+  background: var(--g-roxo);
+  color: #fff;
   font-stretch: var(--ui-largura);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   text-align: center;
-  transition: border-color 0.2s var(--ease-snap), background-color 0.2s var(--ease-snap);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
+  transition: background-color 0.2s var(--ease-snap), transform 0.2s var(--ease-snap);
 }
-.gestao-modal__pratica:hover,
+:where(html:not(.is-scrolling)) .gestao-modal__pratica:hover,
 .gestao-modal__pratica:focus-visible {
-  border-color: #1a1814;
-  background: #f6f3ee;
+  background: #7a50e6;
   outline: none;
 }
-::where(html:not(.is-scrolling)) .gestao-modal__pratica:hover .rola__a,
-::where(html:not(.is-scrolling)) .gestao-modal__pratica:hover .rola__b,
+.gestao-modal__pratica:active { transform: scale(0.985); }
+:where(html:not(.is-scrolling)) .gestao-modal__pratica:hover .rola__a,
+:where(html:not(.is-scrolling)) .gestao-modal__pratica:hover .rola__b,
 .gestao-modal__pratica.is-toque .rola__a,
 .gestao-modal__pratica.is-toque .rola__b,
 .gestao-modal__pratica:focus-visible .rola__a,
 .gestao-modal__pratica:focus-visible .rola__b { transform: translateY(-100%); }
 .gestao-modal__pratica[hidden] { display: none !important; }
+
 .gestao-modal__comprar.botao-verde {
   width: 100%;
-  min-height: 46px;
+  min-height: 50px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, #5fd09b 45%, transparent);
+  font-weight: 600;
   font-size: 14px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
+}
+:where(html:not(.is-scrolling)) .gestao-modal__comprar.botao-verde:hover {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
 }
 
 @media (max-width: 980px) {
@@ -514,26 +601,29 @@ html.gestao-modal-aberto body {
   .gestao-modal__painel {
     width: 100%;
     max-height: 94vh;
-    border-radius: 18px 18px 0 0;
+    max-height: 94dvh;
+    border-radius: 14px 14px 0 0;
+    border-bottom: 0;
+    transform: translateY(24px);
   }
-  .gestao-carrossel {
-    padding: 16px 4px 10px;
+  .gestao-modal__barra { height: 50px; padding-left: 18px; }
+  .gestao-modal__grid { grid-template-columns: 1fr; min-height: 0; }
+  .gestao-modal__preview {
+    padding: 18px 16px 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--fio);
   }
-  .gestao-carrossel__foto {
-    max-width: 100%;
-    max-height: min(38vh, 320px);
-  }
-  .gestao-modal__info {
-    padding: 16px 18px 20px;
-  }
+  .gestao-carrossel__foto { max-height: min(32vh, 280px); }
+  .gestao-carrossel__barra { margin-top: 12px; }
+  .gestao-modal__info { padding: 22px 18px calc(24px + env(safe-area-inset-bottom)); }
   .gestao-modal__acoes {
-    margin-top: 12px;
-    padding-bottom: 8px;
+    margin: 20px -18px calc(-24px - env(safe-area-inset-bottom));
+    padding: 14px 18px calc(18px + env(safe-area-inset-bottom));
   }
 }
 
 @media (max-width: 760px) {
-  .modelos { padding: 22vh var(--margem) 12vh; }
+  .modelos { padding: 9vh var(--margem) 12vh; }
   .modelos__topo { display: block; }
   .modelos__topo .corpo { margin-top: 18px; }
   .modelos__nome { font-size: clamp(28px, 9vw, 40px); font-stretch: 112%; }

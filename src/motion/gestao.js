@@ -27,8 +27,7 @@ export function iniciarGestao() {
     trilha: modal.querySelector('[data-gestao-trilha]'),
     viewport: modal.querySelector('[data-gestao-viewport]'),
     dots: modal.querySelector('[data-gestao-dots]'),
-    painel: modal.querySelector('[data-gestao-painel]'),
-    prev: modal.querySelector('[data-gestao-prev]'),
+    painel: modal.querySelector('[data-gestao-painel]'),    prev: modal.querySelector('[data-gestao-prev]'),
     next: modal.querySelector('[data-gestao-next]'),
   };
 
@@ -41,8 +40,7 @@ export function iniciarGestao() {
   function irPara(i) {
     if (!totalSlides) return;
     slideAtual = ((i % totalSlides) + totalSlides) % totalSlides;
-    els.trilha.style.transform = `translateX(-${slideAtual * 100}%)`;
-    els.dots.querySelectorAll('button').forEach((b, idx) => {
+    els.trilha.style.transform = `translateX(-${slideAtual * 100}%)`;    els.dots.querySelectorAll('button').forEach((b, idx) => {
       b.classList.toggle('is-ativo', idx === slideAtual);
       b.setAttribute('aria-current', idx === slideAtual ? 'true' : 'false');
     });
@@ -60,6 +58,7 @@ export function iniciarGestao() {
       .map((_, i) => `<button type="button" aria-label="Foto ${i + 1}" data-gestao-dot="${i}"></button>`)
       .join('');
     els.trilha.style.transform = 'translateX(0)';
+    irPara(0);
     const varias = totalSlides > 1;
     if (els.prev) els.prev.hidden = !varias;
     if (els.next) els.next.hidden = !varias;

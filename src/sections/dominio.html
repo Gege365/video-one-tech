@@ -21,25 +21,31 @@
 
 <div class="gestao-modal" data-gestao-modal hidden>
   <div class="gestao-modal__backdrop" data-gestao-backdrop></div>
-  <div class="gestao-modal__painel" data-gestao-painel data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="gestao-modal-nome">
-    <button class="gestao-modal__fechar" type="button" data-gestao-fechar aria-label="Fechar">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
-    </button>
+  <div class="gestao-modal__painel" role="dialog" aria-modal="true" aria-labelledby="gestao-modal-nome">
+    <header class="gestao-modal__barra">
+      <span class="gestao-modal__barra-rotulo">Plataformas de Gestão · Video One</span>
+      <button class="gestao-modal__fechar" type="button" data-gestao-fechar aria-label="Fechar">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+      </button>
+    </header>
+    <div class="gestao-modal__rolagem" data-gestao-painel data-lenis-prevent>
     <div class="gestao-modal__grid">
       <div class="gestao-modal__preview">
         <div class="gestao-carrossel" data-gestao-carrossel>
-          <button class="gestao-carrossel__seta gestao-carrossel__seta--prev" type="button" data-gestao-prev aria-label="Foto anterior">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
-          </button>
           <div class="gestao-carrossel__viewport" data-gestao-viewport>
             <div class="gestao-carrossel__trilha" data-gestao-trilha></div>
           </div>
-          <button class="gestao-carrossel__seta gestao-carrossel__seta--next" type="button" data-gestao-next aria-label="Próxima foto">
-            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
-          </button>
-          <div class="gestao-carrossel__rodape">
-            <div class="gestao-carrossel__dots" data-gestao-dots></div>
-            <p class="gestao-carrossel__rotulo">Computador e Celular</p>
+          <div class="gestao-carrossel__barra">
+            <button class="gestao-carrossel__seta gestao-carrossel__seta--prev" type="button" data-gestao-prev aria-label="Foto anterior">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>
+            </button>
+            <div class="gestao-carrossel__rodape">
+              <div class="gestao-carrossel__dots" data-gestao-dots></div>
+              <p class="gestao-carrossel__rotulo">Computador e Celular</p>
+            </div>
+            <button class="gestao-carrossel__seta gestao-carrossel__seta--next" type="button" data-gestao-next aria-label="Próxima foto">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>
+            </button>
           </div>
         </div>
       </div>
@@ -63,6 +69,7 @@
           <a class="botao-verde gestao-modal__comprar" data-gestao-comprar href="#" target="_blank" rel="noopener noreferrer"><span class="rola" data-texto="Quero este Modelo">Quero este Modelo</span></a>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </div>

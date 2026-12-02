@@ -23,6 +23,7 @@ export function iniciarGestao() {
     contem: modal.querySelector('[data-gestao-contem]'),
     ideal: modal.querySelector('[data-gestao-ideal]'),
     comprar: modal.querySelector('[data-gestao-comprar]'),
+    pratica: modal.querySelector('[data-gestao-pratica]'),
     trilha: modal.querySelector('[data-gestao-trilha]'),
     viewport: modal.querySelector('[data-gestao-viewport]'),
     dots: modal.querySelector('[data-gestao-dots]'),
@@ -76,6 +77,7 @@ export function iniciarGestao() {
     els.comprar.href = `${WA}?text=${encodeURIComponent(
       `Olá, Video One! Vi o aplicativo “${m.nome}” e quero saber como personalizar para o meu negócio.`
     )}`;
+    if (els.pratica) els.pratica.hidden = m.slug !== 'clinicas';
     montarCarrossel(m);
 
     modal.hidden = false;

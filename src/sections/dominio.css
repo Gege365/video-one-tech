@@ -464,9 +464,44 @@ html.gestao-modal-aberto body {
   color: color-mix(in srgb, #1a1814 72%, transparent);
 }
 .gestao-modal__acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   margin-top: 14px;
   padding-top: 4px;
 }
+.gestao-modal__pratica {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: var(--raio);
+  border: 1px solid color-mix(in srgb, #1a1814 28%, transparent);
+  background: #fff;
+  color: #1a1814;
+  font-stretch: var(--ui-largura);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  text-align: center;
+  transition: border-color 0.2s var(--ease-snap), background-color 0.2s var(--ease-snap);
+}
+.gestao-modal__pratica:hover,
+.gestao-modal__pratica:focus-visible {
+  border-color: #1a1814;
+  background: #f6f3ee;
+  outline: none;
+}
+::where(html:not(.is-scrolling)) .gestao-modal__pratica:hover .rola__a,
+::where(html:not(.is-scrolling)) .gestao-modal__pratica:hover .rola__b,
+.gestao-modal__pratica.is-toque .rola__a,
+.gestao-modal__pratica.is-toque .rola__b,
+.gestao-modal__pratica:focus-visible .rola__a,
+.gestao-modal__pratica:focus-visible .rola__b { transform: translateY(-100%); }
+.gestao-modal__pratica[hidden] { display: none !important; }
 .gestao-modal__comprar.botao-verde {
   width: 100%;
   min-height: 46px;

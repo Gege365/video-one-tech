@@ -27,6 +27,7 @@ export function iniciarThon() {
   let ocupado = false;
   let timers = [];
   let sheetsEnviado = false;
+  let contexto = null; // { tipo: 'gestao' | 'site', modelo } quando vem de "Quero este Modelo"
 
   function criarLead() {
     const id = `VO-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
@@ -135,6 +136,7 @@ export function iniciarThon() {
   function tpl(texto) {
     return texto
       .replaceAll('{Nome}', lead.nome || 'amigo(a)')
+      .replaceAll('{modelo}', lead.modelo || 'modelo')
       .replaceAll('{interesse}', lead.interesse || 'seu projeto')
       .replaceAll('{nicho}', lead.nicho || 'seu negócio');
   }
@@ -155,7 +157,37 @@ export function iniciarThon() {
       tipo: 'texto',
       campo: 'whatsapp',
       placeholder: 'DDD + número',
-      proximo: 'interesse',
+      proximo: () => {
+        if (contexto?.tipo === 'gestao') return 'modelo_info_gestao';
+        if (contexto?.tipo === 'site') return 'modelo_info_site';
+        return 'interesse';
+      },
+    },
+    // Entrada vinda do botão "Quero este Modelo" (gestão ou site)
+    inicio_modelo: {
+      thon: [
+        'E aí, meu nome é Thon, o assistente virtual da Video One',
+        'Vi que você gostou do modelo **{modelo}**. Ótima escolha!',
+        'Pra começar, como eu posso te chamar?',
+      ],
+      tipo: 'texto',
+      campo: 'nome',
+      placeholder: 'Seu nome',
+      proximo: 'whatsapp',
+    },
+    modelo_info_gestao: {
+      thon: [
+        'Esse modelo a gente adapta ao seu negócio. Finalizamos o projeto em até 10 dias e você usa tanto no computador quanto no Celular em formato de Aplicativo. Ah! E **SEM MENSALIDADES! PAGAMENTO ÚNICO**. Consultoria de 2 Meses para testar o projeto na prática!',
+      ],
+      tipo: 'continuar',
+      proximo: 'negocio_gestao',
+    },
+    modelo_info_site: {
+      thon: [
+        'Esse modelo a gente adapta à sua marca e ao seu negócio, com domínio incluso e entrega em até 10 dias. E o melhor: **SEM MENSALIDADES!**',
+      ],
+      tipo: 'continuar',
+      proximo: 'negocio_gestao',
     },
     interesse: {
       thon: ['Agora me diz {Nome}, sobre o que você gostaria de conversar?'],
@@ -386,15 +418,23 @@ export function iniciarThon() {
       'Olá. Acabei de falar com o Thon no site e ele me redirecionou aqui para o Time Video One.',
       `ID: ${lead.id}`,
       `Nome: ${lead.nome}`,
-    ].join('\n');
+      lead.modelo ? `Modelo de interesse: ${lead.modelo}` : '',
+    ].filter(Boolean).join('\n');
 
     els.finalizar.href = `${WA}?text=${encodeURIComponent(resumo)}`;
     window.__thonLead = { ...lead };
     enviarParaPlanilha();
   }
 
-  function abrir() {
+  function abrir(novoContexto = null) {
     lead = criarLead();
+    contexto = novoContexto && novoContexto.modelo ? novoContexto : null;
+    if (contexto) {
+      lead.modelo = contexto.modelo;
+      lead.interesse = contexto.tipo === 'site' ? 'Site Profissional' : 'Plataforma/App de Gestão';
+      lead.clareza = 'Escolheu modelo no site';
+      if (contexto.tipo === 'gestao') lead.nicho = contexto.modelo;
+    }
     passo = null;
     ocupado = false;
     sheetsEnviado = false;
@@ -410,7 +450,7 @@ export function iniciarThon() {
     lenis?.stop();
     requestAnimationFrame(() => {
       chat.classList.add('is-aberto');
-      rodarPasso('inicio');
+      rodarPasso(contexto ? 'inicio_modelo' : 'inicio');
     });
   }
 
@@ -425,7 +465,7 @@ export function iniciarThon() {
     setTimeout(done, 320);
   }
 
-  botoesAbrir.forEach((btn) => btn.addEventListener('click', abrir));
+  botoesAbrir.forEach((btn) => btn.addEventListener('click', () => abrir()));
 
   chat.addEventListener('click', (e) => {
     if (e.target.closest('[data-thon-fechar]')) {
@@ -451,7 +491,7 @@ export function iniciarThon() {
     if (e.key === 'Escape' && !chat.hidden) fechar();
   });
 
-  document.addEventListener('thon:abrir', abrir);
+  document.addEventListener('thon:abrir', (e) => abrir(e.detail));
 
   return { abrir, fechar };
 }

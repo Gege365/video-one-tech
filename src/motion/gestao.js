@@ -3,8 +3,6 @@ import modelos from '../data/modelos-gestao.json';
 import { montarRola } from './toque.js';
 import { lenis } from './rolagem.js';
 
-const WA = 'https://wa.me/5534998335489';
-
 export function iniciarGestao() {
   const secao = document.querySelector('#modelos');
   const modal = document.querySelector('[data-gestao-modal]');
@@ -32,6 +30,7 @@ export function iniciarGestao() {
   };
 
   let ultimoFoco = null;
+  let atual = null;
   let slideAtual = 0;
   let totalSlides = 0;
   let arrastoX = 0;
@@ -73,9 +72,7 @@ export function iniciarGestao() {
     els.resumo.textContent = m.resumo;
     els.contem.innerHTML = m.contem.map((t) => `<li>${t}</li>`).join('');
     els.ideal.innerHTML = m.ideal.map((t) => `<li>${t}</li>`).join('');
-    els.comprar.href = `${WA}?text=${encodeURIComponent(
-      `Olá, Video One! Vi o aplicativo “${m.nome}” e quero saber como personalizar para o meu negócio.`
-    )}`;
+    atual = m;
     if (els.pratica) els.pratica.hidden = m.slug !== 'clinicas';
     montarCarrossel(m);
 
@@ -112,6 +109,14 @@ export function iniciarGestao() {
   });
 
   modal.addEventListener('click', (e) => {
+    if (e.target.closest('[data-gestao-comprar]') && atual) {
+      // "Quero este Modelo" → conversa com o Thon (WhatsApp só no fim do chat)
+      const modelo = atual.nome;
+      ultimoFoco = null;
+      fechar();
+      document.dispatchEvent(new CustomEvent('thon:abrir', { detail: { tipo: 'gestao', modelo } }));
+      return;
+    }
     if (e.target.closest('[data-gestao-fechar]') || e.target.matches('[data-gestao-backdrop]')) {
       e.preventDefault();
       fechar();

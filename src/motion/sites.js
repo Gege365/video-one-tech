@@ -4,7 +4,6 @@ import modelos from '../data/modelos-sites.json';
 import { montarRola } from './toque.js';
 import { lenis, reduzido } from './rolagem.js';
 
-const WA = 'https://wa.me/5534998335489';
 const LARGURA_BASE = 1280;
 const VELOCIDADE = 64;
 
@@ -35,6 +34,7 @@ export function iniciarSites() {
 
   const modalLive = criarIframeModal(els);
   let ultimoFoco = null;
+  let atual = null;
 
   function abrir(slug) {
     const m = modelos.find((x) => x.slug === slug);
@@ -46,9 +46,7 @@ export function iniciarSites() {
     if (els.precoObs) els.precoObs.textContent = m.precoObs || 'à vista no PIX';
     if (els.precoParc) els.precoParc.textContent = m.precoParc || 'ou 10x de R$ 145';
     els.ideal.innerHTML = m.ideal.map((t) => `<li>${t}</li>`).join('');
-    els.comprar.href = `${WA}?text=${encodeURIComponent(
-      `Olá, Video One! Vi o modelo “${m.nome}” no site e quero usá-lo no site do meu negócio. Podem me passar os próximos passos para personalizar e colocar no ar?`
-    )}`;
+    atual = m;
     // Ver Site: só Lorenna Kerin Clinic e Campanha Black Friday
     if (els.vivo) {
       els.vivo.href = m.live || '#';
@@ -100,6 +98,14 @@ export function iniciarSites() {
   });
 
   modal.addEventListener('click', (e) => {
+    if (e.target.closest('[data-sites-comprar]') && atual) {
+      // "Quero este Modelo" → conversa com o Thon (WhatsApp só no fim do chat)
+      const modelo = atual.nome;
+      ultimoFoco = null;
+      fechar();
+      document.dispatchEvent(new CustomEvent('thon:abrir', { detail: { tipo: 'site', modelo } }));
+      return;
+    }
     if (e.target.closest('[data-sites-fechar]') || e.target.matches('[data-sites-backdrop]')) {
       e.preventDefault();
       fechar();

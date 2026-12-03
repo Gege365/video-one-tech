@@ -548,40 +548,6 @@ html.gestao-modal-aberto body {
   background: #141211;
 }
 
-/* Ver Modelo na Prática: roxo sólido, sem brilho */
-.gestao-modal__pratica {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 50px;
-  padding: 0 18px;
-  border-radius: 10px;
-  border: 1px solid var(--g-roxo-borda);
-  background: var(--g-roxo);
-  color: #fff;
-  font-stretch: var(--ui-largura);
-  font-weight: 600;
-  font-size: 14px;
-  letter-spacing: -0.005em;
-  text-align: center;
-  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent);
-  transition: background-color 0.2s var(--ease-snap), transform 0.2s var(--ease-snap);
-}
-:where(html:not(.is-scrolling)) .gestao-modal__pratica:hover,
-.gestao-modal__pratica:focus-visible {
-  background: #7a50e6;
-  outline: none;
-}
-.gestao-modal__pratica:active { transform: scale(0.985); }
-:where(html:not(.is-scrolling)) .gestao-modal__pratica:hover .rola__a,
-:where(html:not(.is-scrolling)) .gestao-modal__pratica:hover .rola__b,
-.gestao-modal__pratica.is-toque .rola__a,
-.gestao-modal__pratica.is-toque .rola__b,
-.gestao-modal__pratica:focus-visible .rola__a,
-.gestao-modal__pratica:focus-visible .rola__b { transform: translateY(-100%); }
-.gestao-modal__pratica[hidden] { display: none !important; }
-
 .gestao-modal__comprar.botao-verde {
   width: 100%;
   min-height: 50px;

@@ -7,8 +7,14 @@
     "ideal": ["Clínicas estéticas", "Médicas", "Odontológicas", "Fisioterapias", "Bem-estar"],
     "resumo": "Agenda, pacientes, procedimentos e financeiro em um só lugar — no computador e no celular.",
     "slides": [
-      { "src": "/img/gestao/clinicas-1.jpg", "rotulo": "Computador" },
-      { "src": "/img/gestao/clinicas-2.jpg", "rotulo": "Celular" }
+      { "src": "/img/gestao/clinicas-tela-dashboard-caixa.png", "rotulo": "Painel inteligente" },
+      { "src": "/img/gestao/clinicas-tela-painel.png", "rotulo": "Fluxo de caixa e KPIs" },
+      { "src": "/img/gestao/clinicas-tela-agenda.jpg", "rotulo": "Agenda" },
+      { "src": "/img/gestao/clinicas-tela-pacientes.jpg", "rotulo": "Pacientes e CRM" },
+      { "src": "/img/gestao/clinicas-tela-prontuarios.jpg", "rotulo": "Prontuários" },
+      { "src": "/img/gestao/clinicas-tela-assinaturas.png", "rotulo": "Assinaturas digitais" },
+      { "src": "/img/gestao/clinicas-tela-procedimentos.jpg", "rotulo": "Procedimentos" },
+      { "src": "/img/gestao/clinicas-tela-financeiro.jpg", "rotulo": "Resumo do caixa" }
     ],
     "contem": [
       "Agenda inteligente e CRM de pacientes",

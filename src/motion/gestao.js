@@ -21,11 +21,13 @@ export function iniciarGestao() {
     contem: modal.querySelector('[data-gestao-contem]'),
     ideal: modal.querySelector('[data-gestao-ideal]'),
     comprar: modal.querySelector('[data-gestao-comprar]'),
-    pratica: modal.querySelector('[data-gestao-pratica]'),
     trilha: modal.querySelector('[data-gestao-trilha]'),
     viewport: modal.querySelector('[data-gestao-viewport]'),
     dots: modal.querySelector('[data-gestao-dots]'),
-    painel: modal.querySelector('[data-gestao-painel]'),    prev: modal.querySelector('[data-gestao-prev]'),
+    rotulo: modal.querySelector('.gestao-carrossel__rotulo'),
+    legendas: [],
+    painel: modal.querySelector('[data-gestao-painel]'),
+    prev: modal.querySelector('[data-gestao-prev]'),
     next: modal.querySelector('[data-gestao-next]'),
   };
 
@@ -39,16 +41,19 @@ export function iniciarGestao() {
   function irPara(i) {
     if (!totalSlides) return;
     slideAtual = ((i % totalSlides) + totalSlides) % totalSlides;
-    els.trilha.style.transform = `translateX(-${slideAtual * 100}%)`;    els.dots.querySelectorAll('button').forEach((b, idx) => {
+    els.trilha.style.transform = `translateX(-${slideAtual * 100}%)`;
+    els.dots.querySelectorAll('button').forEach((b, idx) => {
       b.classList.toggle('is-ativo', idx === slideAtual);
       b.setAttribute('aria-current', idx === slideAtual ? 'true' : 'false');
     });
+    if (els.rotulo && els.legendas[slideAtual]) els.rotulo.textContent = els.legendas[slideAtual];
   }
 
   function montarCarrossel(m) {
     const slides = m.slides || [];
     totalSlides = slides.length;
     slideAtual = 0;
+    els.legendas = slides.map((s) => s.rotulo || '');
     els.trilha.innerHTML = slides.map((s) => `
       <div class="gestao-carrossel__slide">
         <img class="gestao-carrossel__foto" src="${s.src}" alt="" width="1200" height="800" decoding="async">
@@ -73,7 +78,6 @@ export function iniciarGestao() {
     els.contem.innerHTML = m.contem.map((t) => `<li>${t}</li>`).join('');
     els.ideal.innerHTML = m.ideal.map((t) => `<li>${t}</li>`).join('');
     atual = m;
-    if (els.pratica) els.pratica.hidden = m.slug !== 'clinicas';
     montarCarrossel(m);
 
     modal.hidden = false;

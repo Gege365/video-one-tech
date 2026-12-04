@@ -7,6 +7,7 @@
     "ideal": ["Clínicas estéticas", "Médicas", "Odontológicas", "Fisioterapias", "Bem-estar"],
     "resumo": "Agenda, pacientes, procedimentos e financeiro em um só lugar — no computador e no celular.",
     "slides": [
+      { "src": "/img/gestao/clinicas-app.jpg", "rotulo": "Computador e Celular (Aplicativo)" },
       { "src": "/img/gestao/clinicas-tela-dashboard-caixa.png", "rotulo": "Painel inteligente" },
       { "src": "/img/gestao/clinicas-tela-painel.png", "rotulo": "Fluxo de caixa e KPIs" },
       { "src": "/img/gestao/clinicas-tela-agenda.jpg", "rotulo": "Agenda" },
@@ -14,7 +15,8 @@
       { "src": "/img/gestao/clinicas-tela-prontuarios.jpg", "rotulo": "Prontuários" },
       { "src": "/img/gestao/clinicas-tela-assinaturas.png", "rotulo": "Assinaturas digitais" },
       { "src": "/img/gestao/clinicas-tela-procedimentos.jpg", "rotulo": "Procedimentos" },
-      { "src": "/img/gestao/clinicas-tela-financeiro.jpg", "rotulo": "Resumo do caixa" }
+      { "src": "/img/gestao/clinicas-tela-financeiro.jpg", "rotulo": "Resumo do caixa" },
+      { "src": "/img/gestao/clinicas-tela-pagamento-unico.jpg", "rotulo": "Pagamento único · sem mensalidades" }
     ],
     "contem": [
       "Agenda inteligente e CRM de pacientes",
@@ -31,14 +33,20 @@
     "ideal": ["Escritórios", "Departamentos jurídicos", "Advogados autônomos", "Equipes"],
     "resumo": "Processos, prazos, audiências e financeiro sob controle — visão clara do escritório.",
     "slides": [
-      { "src": "/img/gestao/advocacia-1.jpg", "rotulo": "Computador" },
-      { "src": "/img/gestao/advocacia-2.jpg", "rotulo": "Celular" }
+      { "src": "/img/gestao/advocacia-app.jpg", "rotulo": "Computador e Celular (Aplicativo)" },
+      { "src": "/img/gestao/advocacia-tela-inicio.jpg", "rotulo": "Painel inteligente" },
+      { "src": "/img/gestao/advocacia-tela-dashboard.jpg", "rotulo": "Fluxo de caixa e KPIs" },
+      { "src": "/img/gestao/advocacia-tela-agenda.jpg", "rotulo": "Agenda de audiências e prazos" },
+      { "src": "/img/gestao/advocacia-tela-crm.jpg", "rotulo": "CRM de clientes" },
+      { "src": "/img/gestao/advocacia-tela-calculadora.jpg", "rotulo": "Calculadora judicial" },
+      { "src": "/img/gestao/advocacia-tela-pagamento-unico.jpg", "rotulo": "Pagamento único · sem mensalidades" }
     ],
     "contem": [
       "Processos e prazos a vencer",
       "Agenda de audiências",
       "CRM de clientes e execuções",
-      "Faturamento e relatórios"
+      "Calculadora judicial",
+      "Faturamento, fluxo de caixa e relatórios"
     ]
   },
   {
@@ -49,14 +57,19 @@
     "ideal": ["Empresas", "Serviços", "Operações", "Qualquer nicho"],
     "resumo": "Montamos os menus e o fluxo conforme o seu negócio — do jeito que faz sentido para a sua operação.",
     "slides": [
-      { "src": "/img/gestao/personalizado-1.jpg", "rotulo": "Computador" },
-      { "src": "/img/gestao/personalizado-2.jpg", "rotulo": "Celular" }
+      { "src": "/img/gestao/personalizado-app.jpg", "rotulo": "Computador e Celular (Aplicativo)" },
+      { "src": "/img/gestao/personalizado-tela-inicio.jpg", "rotulo": "Painel inteligente" },
+      { "src": "/img/gestao/personalizado-tela-dashboard.jpg", "rotulo": "Fluxo de caixa e KPIs" },
+      { "src": "/img/gestao/personalizado-tela-agenda.jpg", "rotulo": "Agenda da equipe" },
+      { "src": "/img/gestao/personalizado-tela-crm.jpg", "rotulo": "CRM e funil de vendas" },
+      { "src": "/img/gestao/personalizado-tela-operacao.jpg", "rotulo": "Menus sob medida" },
+      { "src": "/img/gestao/personalizado-tela-pagamento-unico.jpg", "rotulo": "Pagamento único · sem mensalidades" }
     ],
     "contem": [
       "Menus sob medida para o seu dia a dia",
       "CRM, operação, estoque ou o que você precisar",
-      "Financeiro e relatórios no seu ritmo",
-      "Exemplo visual: operação de serviços (energia solar)"
+      "Fluxo de caixa, KPIs e relatórios no seu ritmo",
+      "Agenda da equipe e painel inteligente"
     ]
   }
 ]

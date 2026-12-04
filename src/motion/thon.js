@@ -137,6 +137,7 @@ export function iniciarThon() {
     return texto
       .replaceAll('{Nome}', lead.nome || 'amigo(a)')
       .replaceAll('{modelo}', lead.modelo || 'modelo')
+      .replaceAll('{descricao}', contexto?.descricao ? ` (${contexto.descricao})` : '')
       .replaceAll('{interesse}', lead.interesse || 'seu projeto')
       .replaceAll('{nicho}', lead.nicho || 'seu negócio');
   }
@@ -167,7 +168,7 @@ export function iniciarThon() {
     inicio_modelo: {
       thon: [
         'E aí, meu nome é Thon, o assistente virtual da Video One',
-        'Vi que você gostou do modelo **{modelo}**. Ótima escolha!',
+        'Vi que você gostou do modelo **{modelo}**{descricao}. Ótima escolha!',
         'Pra começar, como eu posso te chamar?',
       ],
       tipo: 'texto',
@@ -177,7 +178,7 @@ export function iniciarThon() {
     },
     modelo_info_gestao: {
       thon: [
-        'Esse modelo a gente adapta ao seu negócio. Finalizamos o projeto em até 10 dias e você usa tanto no computador quanto no Celular em formato de Aplicativo. Ah! E **SEM MENSALIDADES! PAGAMENTO ÚNICO**. Consultoria de 2 Meses para testar o projeto na prática!',
+        'O **{modelo}** a gente adapta ao seu negócio. Finalizamos o projeto em até 10 dias e você usa tanto no computador quanto no Celular em formato de Aplicativo. Ah! E **SEM MENSALIDADES! PAGAMENTO ÚNICO**. Consultoria de 2 Meses para testar o projeto na prática!',
       ],
       tipo: 'continuar',
       proximo: 'negocio_gestao',
@@ -433,7 +434,7 @@ export function iniciarThon() {
       lead.modelo = contexto.modelo;
       lead.interesse = contexto.tipo === 'site' ? 'Site Profissional' : 'Plataforma/App de Gestão';
       lead.clareza = 'Escolheu modelo no site';
-      if (contexto.tipo === 'gestao') lead.nicho = contexto.modelo;
+      if (contexto.tipo === 'gestao') lead.nicho = contexto.descricao || contexto.modelo;
     }
     passo = null;
     ocupado = false;

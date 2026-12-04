@@ -3,6 +3,13 @@ import modelos from '../data/modelos-gestao.json';
 import { montarRola } from './toque.js';
 import { lenis } from './rolagem.js';
 
+// "Clinic One" → "Clinic <em>One</em>" (a última palavra ganha a cor de destaque)
+function marcaHtml(marca = '') {
+  const i = marca.lastIndexOf(' ');
+  if (i < 0) return marca;
+  return `${marca.slice(0, i)} <em>${marca.slice(i + 1)}</em>`;
+}
+
 export function iniciarGestao() {
   const secao = document.querySelector('#modelos');
   const modal = document.querySelector('[data-gestao-modal]');
@@ -16,6 +23,7 @@ export function iniciarGestao() {
 
   const els = {
     tipo: modal.querySelector('[data-gestao-tipo]'),
+    marca: modal.querySelector('[data-gestao-marca]'),
     nome: modal.querySelector('[data-gestao-nome]'),
     resumo: modal.querySelector('[data-gestao-resumo]'),
     contem: modal.querySelector('[data-gestao-contem]'),
@@ -74,6 +82,7 @@ export function iniciarGestao() {
     ultimoFoco = document.activeElement;
     els.tipo.textContent = m.tipo;
     els.nome.textContent = m.nome;
+    if (els.marca) els.marca.innerHTML = marcaHtml(m.marca);
     els.resumo.textContent = m.resumo;
     els.contem.innerHTML = m.contem.map((t) => `<li>${t}</li>`).join('');
     els.ideal.innerHTML = m.ideal.map((t) => `<li>${t}</li>`).join('');
@@ -115,10 +124,11 @@ export function iniciarGestao() {
   modal.addEventListener('click', (e) => {
     if (e.target.closest('[data-gestao-comprar]') && atual) {
       // "Quero este Modelo" → conversa com o Thon (WhatsApp só no fim do chat)
-      const modelo = atual.nome;
+      const modelo = atual.marca || atual.nome;
+      const descricao = atual.marca ? atual.nome : '';
       ultimoFoco = null;
       fechar();
-      document.dispatchEvent(new CustomEvent('thon:abrir', { detail: { tipo: 'gestao', modelo } }));
+      document.dispatchEvent(new CustomEvent('thon:abrir', { detail: { tipo: 'gestao', modelo, descricao } }));
       return;
     }
     if (e.target.closest('[data-gestao-fechar]') || e.target.matches('[data-gestao-backdrop]')) {
@@ -184,12 +194,13 @@ export function iniciarGestao() {
 function cardHtml(m) {
   return `
   <li class="card-gestao">
-    <button class="card-gestao__hit" type="button" data-gestao-abrir="${m.slug}" aria-label="Ver modelo ${m.nome}">
+    <button class="card-gestao__hit" type="button" data-gestao-abrir="${m.slug}" aria-label="Ver modelo ${m.marca ? `${m.marca} — ` : ''}${m.nome}">
       <span class="card-gestao__preview" aria-hidden="true">
         <img src="${m.capa}" alt="" width="960" height="640" loading="lazy" decoding="async">
         <span class="card-gestao__selo">Video One</span>
       </span>
       <span class="card-gestao__meta">
+        ${m.marca ? `<span class="card-gestao__marca">${marcaHtml(m.marca)}</span>` : ''}
         <span class="card-gestao__titulo">${m.nome}</span>
         <span class="card-gestao__tag">${m.tipo}</span>
       </span>

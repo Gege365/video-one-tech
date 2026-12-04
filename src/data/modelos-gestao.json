@@ -2,6 +2,7 @@
   {
     "slug": "clinicas",
     "nome": "Gestão para Clínicas",
+    "marca": "Clinic One",
     "tipo": "Aplicativo Video One · clínicas",
     "capa": "/img/gestao/clinicas.jpg",
     "ideal": ["Clínicas estéticas", "Médicas", "Odontológicas", "Fisioterapias", "Bem-estar"],
@@ -28,6 +29,7 @@
   {
     "slug": "advocacia",
     "nome": "Gestão para Advocacia",
+    "marca": "Juris One",
     "tipo": "Aplicativo Video One · jurídico",
     "capa": "/img/gestao/advocacia.jpg",
     "ideal": ["Escritórios", "Departamentos jurídicos", "Advogados autônomos", "Equipes"],
@@ -52,6 +54,7 @@
   {
     "slug": "personalizado",
     "nome": "Projeto Personalizado",
+    "marca": "Custom One",
     "tipo": "Aplicativo Video One · sob medida",
     "capa": "/img/gestao/personalizado.jpg",
     "ideal": ["Empresas", "Serviços", "Operações", "Qualquer nicho"],
